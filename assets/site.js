@@ -129,6 +129,13 @@
   }
   fillRow("reel-a", widen(rowA));
   fillRow("reel-b", widen(rowB));
+  // Pause the reel animation while the hero is off screen (smoother scrolling on phones)
+  var hero = document.querySelector(".hero");
+  if (hero && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      hero.classList.toggle("reel-off", !es[0].isIntersecting);
+    }).observe(hero);
+  }
 
   // ---- Player dialog ----
   var dlg = document.getElementById("player");

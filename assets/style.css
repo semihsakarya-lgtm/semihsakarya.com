@@ -66,6 +66,13 @@ img { max-width: 100%; }
 .top nav a:hover, .top nav a[aria-current="true"] { color: var(--text); }
 @media (max-width: 640px) { .sections { display: none; } .lang { border: 0; padding: 0; } }
 
+/* Touch screens: drop live blur (repainted on every scroll frame) for a solid tint */
+@media (hover: none), (max-width: 800px) {
+  .top { background: rgba(19, 19, 19, 0.96); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .badge { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(19,19,19,0.88); }
+  .badge.new { background: var(--white); }
+}
+
 /* ---------- Hero with poster reel ---------- */
 .hero {
   position: relative;
@@ -74,6 +81,7 @@ img { max-width: 100%; }
   align-items: flex-end;
   overflow: hidden;
   isolation: isolate;
+  contain: paint;
 }
 .reel {
   position: absolute;
@@ -91,7 +99,9 @@ img { max-width: 100%; }
   gap: 18px;
   width: max-content;
   animation: reel 140s linear infinite;
+  will-change: transform;
 }
+.hero.reel-off .reel-row { animation-play-state: paused; }
 .reel-row.reverse { animation-direction: reverse; animation-duration: 170s; }
 .reel-row img {
   height: clamp(200px, 30vh, 320px);

@@ -52,7 +52,7 @@ STRINGS = {
         "nav_label": "Bölümler", "nav_work": "İşler", "nav_about": "Hakkında", "nav_contact": "İletişim",
         "lang_label": "Dil",
         "role": "Colorist",
-        "intro": "Dizi, sinema, reklam ve klip için renk. 2016'dan beri.",
+        "intro": "Dizi, sinema, reklam ve klip için 2016'dan beri renk düzenleme.",
         "cta_work": "İşleri gör", "cta_contact": "İletişime geç",
         "released": "İşlerin yayınlandığı platformlar ve kanallar",
         "work_title": "Filmografi",
