@@ -16,15 +16,9 @@ posters/          Afiş görselleri (2:3 dikey, ~800x1200, .jpg veya .webp, <300
 2. `assets/works.js` içinde bir blok ekle/düzenle: `poster: "posters/film-adi.jpg"`, `trailer: "https://youtu.be/..."` ya da Vimeo linki.
 3. Fragmanı yoksa `trailer: ""` bırak — kart görünür ama tıklanmaz.
 
-## Yayına almadan önce
-- `index.html` ve `tr/index.html` içindeki `__DOMAIN__` yazan yerleri alan adınla değiştir (ör. `semihsakarya.com`).
-- Paylaşım görseli: `assets/og.jpg` (1200x630) — WhatsApp/LinkedIn önizlemesinde çıkar.
-
-## GoDaddy'ye yükleme
-**A) GoDaddy'de hosting paketi varsa (cPanel / Web Hosting):**
-GoDaddy → Ürünlerim → Web Hosting → Yönet → cPanel → Dosya Yöneticisi → `public_html`.
-Bu klasörün içeriğini (index.html, tr/, assets/, posters/) `public_html` içine yükle. BENIOKU.md'yi yüklemene gerek yok.
-
-**B) Sadece alan adı varsa (hosting yok) — ücretsiz yol:**
-Siteyi Netlify / Cloudflare Pages / GitHub Pages'e koy (sürükle-bırak), sonra GoDaddy → Alan adı → DNS'te
-verilen A / CNAME kayıtlarını gir. HTTPS otomatik gelir. Hosting parası ödemene gerek kalmaz.
+## Yayın
+- Canlı: https://semihsakarya.com — GitHub Pages, depo `github.com/semihsakarya-lgtm/semihsakarya.com` (main, kök klasör).
+- Güncellemek: dosyayı düzenle → `git add -A && git commit -m "..." && git push`. 1-2 dakikada yayına çıkar.
+- Alan adı GoDaddy'de kalır. DNS: A @ → 185.199.108.153 / .109 / .110 / .111, CNAME www → semihsakarya-lgtm.github.io.
+- `CNAME` dosyasını silme: alan adı bağlantısını o tutuyor.
+- Fragman sitede oynamıyorsa ("Bu video kullanılamıyor"), works.js'te o işe `embed: false` ekle: tıklanınca YouTube'da açılır.
