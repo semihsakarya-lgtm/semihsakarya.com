@@ -2,8 +2,8 @@
   var lang = document.documentElement.lang === "tr" ? "tr" : "en";
   var root = document.documentElement.dataset.root || "";
   var T = {
-    en: { play: "Play trailer: ", ext: "Watch trailer on YouTube (opens a new tab): ", open: "Open on YouTube", trailer: "Trailer: ", dir: "Directed by ", close: "Close" },
-    tr: { play: "Fragmanı oynat: ", ext: "Fragmanı YouTube'da izle (yeni sekme): ", open: "YouTube'da aç", trailer: "Fragman: ", dir: "Yönetmen: ", close: "Kapat" }
+    en: { play: "Play trailer: ", ext: "Watch trailer on YouTube (opens a new tab): ", open: "Open on YouTube", trailer: "Trailer: ", dir: "Directed by ", close: "Close", isNew: "New", ongoing: "Ongoing", present: "present" },
+    tr: { play: "Fragmanı oynat: ", ext: "Fragmanı YouTube'da izle (yeni sekme): ", open: "YouTube'da aç", trailer: "Fragman: ", dir: "Yönetmen: ", close: "Kapat", isNew: "Yeni", ongoing: "Devam ediyor", present: "günümüz" }
   }[lang];
 
   // ---- Trailer URL -> embed URL (YouTube / Vimeo) ----
@@ -63,6 +63,7 @@
       ph.setAttribute("aria-hidden", "true");
       poster.appendChild(ph);
     }
+    if (w.new || w.ongoing) poster.appendChild(el("span", "badge" + (w.new ? " new" : ""), w.new ? T.isNew : T.ongoing));
     if (src) poster.appendChild(el("span", "play"));
     btn.appendChild(poster);
 
@@ -70,8 +71,9 @@
     cap.appendChild(el("span", "t", w.title));
     if (lang === "en" && w.en_title && w.en_title !== w.title) cap.appendChild(el("span", "m", w.en_title));
     var type = (w.type && w.type[lang]) || "";
-    var years = w.year_end && w.year_end !== w.year ? w.year + "\u2013" + w.year_end : w.year;
-    var season = w.season ? (lang === "tr" ? w.season + ". Sezon" : "Season " + w.season) : "";
+    var years = w.ongoing ? w.year + "\u2013" + T.present : w.year_end && w.year_end !== w.year ? w.year + "\u2013" + w.year_end : w.year;
+    var range = /\D/.test(String(w.season || ""));
+    var season = w.season ? (lang === "tr" ? w.season + ". Sezon" : (range ? "Seasons " : "Season ") + w.season) : "";
     cap.appendChild(el("span", "m", [type, season, w.platform, years].filter(Boolean).join(", ")));
     if (w.director) cap.appendChild(el("span", "m", T.dir + w.director));
     btn.appendChild(cap);
