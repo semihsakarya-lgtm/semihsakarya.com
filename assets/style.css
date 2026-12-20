@@ -164,7 +164,7 @@ img { max-width: 100%; }
   list-style: none; margin: 0; padding: 0;
   display: flex; flex-wrap: wrap; align-items: center; gap: 18px 44px;
 }
-.platforms li { display: flex; align-items: center; height: 40px; }
+.platforms li { display: flex; align-items: center; height: 52px; }
 /* Logos shown as flat white marks; heights tuned per wordmark for equal optical size */
 .platforms img { display: block; height: 22px; width: auto; filter: brightness(0) invert(1); opacity: .82; transition: opacity .2s; }
 .platforms li:hover img { opacity: 1; }
@@ -174,14 +174,13 @@ img { max-width: 100%; }
 .logo-prime img   { height: 28px; }
 .logo-blutv img   { height: 24px; }
 .logo-tabii img   { height: 24px; }
-.logo-trt1 img    { height: 26px; }
-.logo-showtv img  { height: 30px; }
-.logo-atv img     { height: 38px; }
-.logo-kanald img  { height: 32px; }
+.logo-trt1 img    { height: 28px; }
+.logo-showtv img  { height: 50px; }
+.logo-atv img     { height: 44px; }
+.logo-kanald img  { height: 42px; }
 .logo-fox img     { height: 20px; }
 /* multi-part marks: keep their own tones instead of flat white */
-.logo-trt1 img { filter: none; }
-.logo-showtv img { filter: grayscale(1) brightness(1.45) contrast(1.1); height: 44px; }
+.logo-showtv img { filter: none; }
 @media (max-width: 600px) { .platforms ul { gap: 14px 30px; } .platforms img { transform: scale(.85); transform-origin: left center; } }
 
 /* ---------- Work ---------- */
