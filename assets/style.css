@@ -162,9 +162,19 @@ img { max-width: 100%; }
 .platforms-label { color: var(--muted); font-size: 0.85rem; }
 .platforms ul {
   list-style: none; margin: 0; padding: 0;
-  display: flex; flex-wrap: wrap; gap: 8px 36px;
-  font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; color: #d6d6d6;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 18px 44px;
 }
+.platforms li { display: flex; align-items: center; height: 40px; }
+/* Logos shown as flat white marks; heights tuned per wordmark for equal optical size */
+.platforms img { display: block; height: 22px; width: auto; filter: brightness(0) invert(1); opacity: .82; transition: opacity .2s; }
+.platforms li:hover img { opacity: 1; }
+.logo-netflix img { height: 22px; }
+.logo-disney img  { height: 42px; }
+.logo-hbomax img  { height: 36px; }
+.logo-prime img   { height: 28px; }
+.logo-blutv img   { height: 24px; }
+.logo-tabii img   { height: 24px; }
+@media (max-width: 600px) { .platforms ul { gap: 14px 30px; } .platforms img { transform: scale(.85); transform-origin: left center; } }
 
 /* ---------- Work ---------- */
 .work { padding-top: clamp(72px, 10vw, 130px); }
@@ -276,7 +286,7 @@ div.poster-btn { cursor: default; }
   display: block; width: 100%; max-width: 380px; height: auto;
   aspect-ratio: 1; object-fit: cover;
   border-radius: 50%;
-  filter: grayscale(1) contrast(1.06);
+
 }
 @media (max-width: 800px) { .portrait { max-width: 240px; } }
 
@@ -332,6 +342,7 @@ div.poster-btn { cursor: default; }
 .contact-links li { display: flex; flex-direction: column; gap: 2px; }
 .contact-links span { font-size: 0.82rem; color: var(--muted); }
 .contact-links a { font-size: 1.15rem; font-weight: 550; color: var(--white); text-decoration: none; }
+.contact-links a .ig { width: 1em; height: 1em; vertical-align: -0.14em; margin-right: 8px; }
 .contact-links a:hover { text-decoration: underline; text-underline-offset: 5px; }
 
 .foot {

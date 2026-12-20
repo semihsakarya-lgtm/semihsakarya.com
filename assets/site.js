@@ -5,6 +5,10 @@
     en: { play: "Play trailer: ", ext: "Watch trailer on YouTube (opens a new tab): ", open: "Open on YouTube", trailer: "Trailer: ", dir: "Directed by ", close: "Close", isNew: "New", ongoing: "Ongoing", present: "present" },
     tr: { play: "Fragmanı oynat: ", ext: "Fragmanı YouTube'da izle (yeni sekme): ", open: "YouTube'da aç", trailer: "Fragman: ", dir: "Yönetmen: ", close: "Kapat", isNew: "Yeni", ongoing: "Devam ediyor", present: "günümüz" }
   }[lang];
+  function posterUrl(w) {
+    var p = (lang === "en" && w.poster_en) || w.poster;
+    return /^https?:/.test(p) ? p : root + p;
+  }
 
   // ---- Trailer URL -> embed URL (YouTube / Vimeo) ----
   function embedUrl(url) {
@@ -56,7 +60,7 @@
       img.alt = "";
       img.width = 800;
       img.height = 1200;
-      img.src = /^https?:/.test(w.poster) ? w.poster : root + w.poster;
+      img.src = posterUrl(w);
       poster.appendChild(img);
     } else {
       var ph = el("span", "ph", w.title);
@@ -106,7 +110,7 @@
     var seq = list.concat(list); // translateX(-50%) loops exactly one copy
     seq.forEach(function (w) {
       var im = new Image();
-      im.src = /^https?:/.test(w.poster) ? w.poster : root + w.poster;
+      im.src = posterUrl(w);
       im.alt = "";
       im.decoding = "async";
       row.appendChild(im);
