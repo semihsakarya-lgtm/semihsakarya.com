@@ -1,0 +1,120 @@
+(function () {
+  var lang = document.documentElement.lang === "tr" ? "tr" : "en";
+  var root = document.documentElement.dataset.root || "";
+  var T = {
+    en: { play: "Play trailer: ", ext: "Watch trailer on YouTube (opens a new tab): ", open: "Open on YouTube", trailer: "Trailer: ", dir: "Directed by ", close: "Close" },
+    tr: { play: "Fragmanı oynat: ", ext: "Fragmanı YouTube'da izle (yeni sekme): ", open: "YouTube'da aç", trailer: "Fragman: ", dir: "Yönetmen: ", close: "Kapat" }
+  }[lang];
+
+  // ---- Trailer URL -> embed URL (YouTube / Vimeo) ----
+  function embedUrl(url) {
+    if (!url) return "";
+    var m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/);
+    if (m) return "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1&rel=0";
+    m = url.match(/vimeo\.com\/(?:.*\/)?(\d{6,})(?:\/(\w+))?/);
+    if (m) {
+      var h = m[2] || (url.match(/[?&]h=(\w+)/) || [])[1];
+      return "https://player.vimeo.com/video/" + m[1] + "?autoplay=1" + (h ? "&h=" + h : "");
+    }
+    console.warn("Trailer link not recognised (use a YouTube or Vimeo link):", url);
+    return "";
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  // ---- Render the grid ----
+  var grid = document.getElementById("grid");
+  (window.WORKS || []).forEach(function (w) {
+    var li = el("li", "work");
+    var src = embedUrl(w.trailer);
+    // Trailer that allows embedding -> button opening the player.
+    // embed:false (channel blocks embedding) -> link to YouTube in a new tab.
+    // No trailer -> plain block.
+    var external = src && w.embed === false;
+    var btn = el(external ? "a" : src ? "button" : "div", "poster-btn");
+    if (external) {
+      btn.href = w.trailer;
+      btn.target = "_blank";
+      btn.rel = "noopener";
+      btn.appendChild(el("span", "sr", T.ext));
+    } else if (src) {
+      btn.type = "button";
+      btn.appendChild(el("span", "sr", T.play));
+    }
+
+    var poster = el("span", "poster");
+    if (w.poster) {
+      var img = new Image();
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.alt = "";
+      img.width = 800;
+      img.height = 1200;
+      img.src = /^https?:/.test(w.poster) ? w.poster : root + w.poster;
+      poster.appendChild(img);
+    } else {
+      var ph = el("span", "ph", w.title);
+      ph.setAttribute("aria-hidden", "true");
+      poster.appendChild(ph);
+    }
+    if (src) poster.appendChild(el("span", "play"));
+    btn.appendChild(poster);
+
+    var cap = el("span", "caption");
+    cap.appendChild(el("span", "t", w.title));
+    if (lang === "en" && w.en_title && w.en_title !== w.title) cap.appendChild(el("span", "m", w.en_title));
+    var type = (w.type && w.type[lang]) || "";
+    var years = w.year_end && w.year_end !== w.year ? w.year + "\u2013" + w.year_end : w.year;
+    var season = w.season ? (lang === "tr" ? w.season + ". Sezon" : "Season " + w.season) : "";
+    cap.appendChild(el("span", "m", [type, season, w.platform, years].filter(Boolean).join(", ")));
+    if (w.director) cap.appendChild(el("span", "m", T.dir + w.director));
+    btn.appendChild(cap);
+
+    if (src && !external) btn.addEventListener("click", function () { openPlayer(w.title, src, w.trailer); });
+    li.appendChild(btn);
+    grid.appendChild(li);
+  });
+
+  // ---- Player dialog ----
+  var dlg = document.getElementById("player");
+  var frame = dlg.querySelector(".frame");
+  var titleEl = dlg.querySelector(".player-title");
+  dlg.querySelector(".close").textContent = T.close;
+
+  var openLink = dlg.querySelector(".open-yt");
+  openLink.textContent = T.open;
+
+  function openPlayer(title, src, original) {
+    titleEl.textContent = title;
+    openLink.href = original;
+    var f = document.createElement("iframe");
+    f.title = T.trailer + title;
+    f.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin"; // YouTube embeds need a referrer
+    f.src = src;
+    frame.replaceChildren(f);
+    dlg.showModal();
+  }
+  // "close" fires asynchronously: only clear if the dialog was not reopened meanwhile.
+  function stop() { if (!dlg.open) frame.replaceChildren(); }
+  dlg.querySelector(".close").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("close", stop);
+  // click on backdrop closes
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+
+  // ---- E-mail (assembled in JS to keep it away from simple scrapers) ----
+  document.querySelectorAll("[data-mail]").forEach(function (a) {
+    var addr = a.dataset.user + "@" + a.dataset.domain;
+    a.href = "mailto:" + addr;
+    a.textContent = addr;
+  });
+
+  var y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
+})();
