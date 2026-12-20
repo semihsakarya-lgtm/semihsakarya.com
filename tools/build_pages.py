@@ -30,9 +30,8 @@ STRINGS = {
         "work_title": "Filmography",
         "filter_label": "Filter work", "f_all": "All", "f_series": "Series", "f_film": "Films",
         "about_title": "About",
-        "about_lead": "I have been working in post-production since 2016.",
+        "about_lead": "I have been working in post-production since 2016. Projects I have worked on have been released on Netflix, Disney+, HBO Max and Prime Video, as well as on Türkiye's major networks.",
         "about": [
-            "Projects I have worked on have been released on Netflix, Disney+, HBO Max and Prime Video, as well as on Türkiye's major networks.",
             "I started my career in 2016 as an assistant at Film Standartları, a post-production studio. After a year as a studio assistant, I specialized in color grading and went on to work on many series, films and commercials. Today I work as a colorist in a color grading team.",
             "I am proficient in SDR, ACES and Dolby Vision HDR workflows in DaVinci Resolve Studio.",
             "Based in İstanbul, Türkiye. Available for freelance projects in Türkiye and abroad, on site or remote, in English or Turkish.",
@@ -59,9 +58,8 @@ STRINGS = {
         "work_title": "Filmografi",
         "filter_label": "İşleri süz", "f_all": "Hepsi", "f_series": "Dizi", "f_film": "Film",
         "about_title": "Hakkında",
-        "about_lead": "2016'dan beri post prodüksiyon sektöründeyim.",
+        "about_lead": "2016'dan beri post prodüksiyon sektöründeyim. Çalıştığım projeler Netflix, Disney+, HBO Max ve Prime Video'nun yanı sıra Türkiye'nin büyük kanallarında yayınlandı.",
         "about": [
-            "Çalıştığım projeler Netflix, Disney+, HBO Max ve Prime Video'nun yanı sıra Türkiye'nin büyük kanallarında yayınlandı.",
             "Mesleğime 2016 yılında Film Standartları post prodüksiyon stüdyosunda asistan olarak başladım. Bir yıl stüdyo asistanlığımın ardından renk düzenleme alanında uzmanlaştım. Bu süreçte birçok dizi, film ve reklam projesinde görev aldım. Şu an bir renk düzenleme ekibinde colorist olarak çalışıyorum.",
             "DaVinci Resolve Studio'da SDR, ACES ve Dolby Vision HDR iş akışlarına hâkimim.",
             "İstanbul'da yaşıyorum. Yurt içinden ve yurt dışından freelance projelere açığım; stüdyoda ya da uzaktan, Türkçe veya İngilizce.",
