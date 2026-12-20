@@ -12,7 +12,7 @@ DOMAIN = "semihsakarya.com"
 # Contact. Leave PHONE / INSTAGRAM empty to hide them.
 MAIL_USER, MAIL_DOMAIN = "semihsakarya", "gmail.com"
 PHONE = ""        # e.g. "+90 5xx xxx xx xx"
-INSTAGRAM = ""    # username only, without @
+INSTAGRAM = "semirvin"    # username only, without @
 
 STRINGS = {
     "en": {
