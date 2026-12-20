@@ -157,7 +157,7 @@ TEMPLATE = """<!DOCTYPE html>
 
     <section class="wrap about" id="about" aria-labelledby="about-title">
       <div class="about-media">
-        <img class="portrait" src="{root}assets/semih.jpg" width="640" height="800" alt="Semih Sakarya" loading="lazy" decoding="async">
+        <img class="portrait" src="{root}assets/semih.jpg" width="800" height="800" alt="Semih Sakarya" loading="lazy" decoding="async">
       </div>
       <div class="about-body">
         <h2 id="about-title" class="kicker">{about_title}</h2>
