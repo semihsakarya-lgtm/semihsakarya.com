@@ -30,7 +30,8 @@
   // ---- Render the grid ----
   var grid = document.getElementById("grid");
   (window.WORKS || []).forEach(function (w) {
-    var li = el("li", "work");
+    var li = el("li", "work-item");
+    li.dataset.kind = w.type && /film/i.test(w.type.en) ? "film" : "series";
     var src = embedUrl(w.trailer);
     // Trailer that allows embedding -> button opening the player.
     // embed:false (channel blocks embedding) -> link to YouTube in a new tab.
@@ -79,6 +80,39 @@
     li.appendChild(btn);
     grid.appendChild(li);
   });
+
+  // ---- Count + filters ----
+  var items = [].slice.call(grid.children);
+  var countEl = document.getElementById("count");
+  function setCount(n) { if (countEl) countEl.textContent = n; }
+  setCount(items.length);
+  [].forEach.call(document.querySelectorAll(".filters button"), function (b, _, all) {
+    b.addEventListener("click", function () {
+      var f = b.dataset.filter;
+      [].forEach.call(document.querySelectorAll(".filters button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      var n = 0;
+      items.forEach(function (li) { var show = f === "all" || li.dataset.kind === f; li.hidden = !show; if (show) n++; });
+      setCount(n);
+    });
+  });
+
+  // ---- Hero reel: two rows of posters, duplicated for a seamless loop ----
+  var withPoster = (window.WORKS || []).filter(function (w) { return w.poster; });
+  function fillRow(id, list) {
+    var row = document.getElementById(id);
+    if (!row || !list.length) return;
+    var seq = list.concat(list); // translateX(-50%) loops exactly one copy
+    seq.forEach(function (w) {
+      var im = new Image();
+      im.src = /^https?:/.test(w.poster) ? w.poster : root + w.poster;
+      im.alt = "";
+      im.decoding = "async";
+      row.appendChild(im);
+    });
+  }
+  var half = Math.ceil(withPoster.length / 2);
+  fillRow("reel-a", withPoster.slice(0, half).concat(withPoster.slice(0, 2)));
+  fillRow("reel-b", withPoster.slice(half).concat(withPoster.slice(half, half + 2)));
 
   // ---- Player dialog ----
   var dlg = document.getElementById("player");

@@ -14,62 +14,95 @@
   <meta property="og:description" content="Dizi ve sinema filmi colorist'i. ACES ve Dolby Vision HDR.">
   <meta property="og:url" content="https://semihsakarya.com/tr/">
   <meta property="og:image" content="https://semihsakarya.com/assets/og.jpg">
-  <meta name="theme-color" content="#2a2a2a">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#131313">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
   <a class="skip" href="#work">İşlere geç</a>
 
-  <div class="wrap">
-    <header class="top">
-      <nav aria-label="Bölümler">
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top">Semih Sakarya</a>
+      <nav class="sections" aria-label="Bölümler">
         <a href="#work">İşler</a>
         <a href="#about">Hakkında</a>
         <a href="#contact">İletişim</a>
       </nav>
       <nav class="lang" aria-label="Dil">
         <a href="../" lang="en" hreflang="en" aria-label="English">EN</a>
-        <a href="./" aria-current="true" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a>
+        <a href="../tr/" lang="tr" hreflang="tr" aria-label="Türkçe" aria-current="true">TR</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <section class="hero">
-        <h1 class="name">Semih Sakarya</h1>
+  <main id="top">
+    <section class="hero">
+      <div class="reel" aria-hidden="true">
+        <div class="reel-row" id="reel-a"></div>
+        <div class="reel-row reverse" id="reel-b"></div>
+      </div>
+      <div class="wrap hero-inner">
+        <h1 class="name">Semih<br>Sakarya</h1>
         <p class="role">Colorist</p>
-        <p class="intro">2014'ten beri televizyon ve dijital platformlar için dizi ve sinema filmi renk düzenlemesi. Freelance projelere açığım.</p>
-      </section>
-
-      <section id="work" aria-labelledby="work-title">
-        <h2 class="section-title" id="work-title">Seçili işler</h2>
-        <ul class="grid" id="grid"></ul>
-      </section>
-
-      <section class="block" id="about" aria-labelledby="about-title">
-        <h2 id="about-title">Hakkında</h2>
-        <div>
-          <p>Televizyon ve dijital platformlar için dizi ve sinema filmlerinin renk düzenlemesini yapıyorum. Son işlerim Netflix, Disney+, HBO Max ve Prime Video'da yayınlandı.</p>
-          <p>Post prodüksiyona 2014'te Film Standartları'nda asistan olarak başladım. Sonraki yıllarda pek çok dizi, sinema filmi ve reklam projesinde freelance renk asistanı olarak çalıştım. Bugün bir renk ekibinde colorist olarak uzun soluklu dizilerin ve filmlerin rengini ilk geçişten son teslime kadar yapıyorum.</p>
-          <p>DaVinci Resolve Studio'da her gün ACES ve Dolby Vision HDR iş akışlarıyla çalışıyorum. Uzun projelerde hızı ve tutarlılığı korumak için kendi Resolve araçlarımı yazıyorum.</p>
-          <p>Türkiye'de yaşıyorum. Yurt içi ve yurt dışından freelance projelere açığım; yerinde ya da uzaktan, Türkçe veya İngilizce çalışabilirim.</p>
+        <p class="intro">2014'ten beri televizyon ve dijital platformlar için dizi ve sinema filmi renk düzenlemesi.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#work">İşleri gör</a>
+          <a class="btn" href="#contact">İletişime geç</a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="block" id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">İletişim</h2>
-        <div>
-          <p>Proje, ücret ve müsaitlik için:</p>
-          <a class="mail" data-mail data-user="semihsakarya" data-domain="gmail.com" href="#contact">semihsakarya [at] gmail.com</a>
+    <section class="platforms" aria-label="İşlerin yayınlandığı platformlar">
+      <div class="wrap platforms-inner">
+        <span class="platforms-label">İşlerin yayınlandığı platformlar</span>
+        <ul><li>Netflix</li><li>Disney+</li><li>HBO Max</li><li>Prime Video</li><li>BluTV</li><li>tabii</li></ul>
+      </div>
+    </section>
+
+    <section class="wrap work" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Seçili işler <span class="count" id="count"></span></h2>
+        <div class="filters" role="group" aria-label="İşleri süz">
+          <button type="button" data-filter="all" aria-pressed="true">Hepsi</button>
+          <button type="button" data-filter="series" aria-pressed="false">Dizi</button>
+          <button type="button" data-filter="film" aria-pressed="false">Film</button>
         </div>
-      </section>
-    </main>
+      </div>
+      <ul class="grid" id="grid"></ul>
+    </section>
 
-    <footer>&copy; <span id="year">2026</span> Semih Sakarya</footer>
-  </div>
+    <section class="wrap about" id="about" aria-labelledby="about-title">
+      <div class="about-media">
+        <img class="portrait" src="../assets/semih.jpg" width="640" height="800" alt="Semih Sakarya" loading="lazy" decoding="async">
+      </div>
+      <div class="about-body">
+        <h2 id="about-title" class="kicker">Hakkında</h2>
+        <p class="lead">Dizi ve filmlerin son görüntüsünü, ilk geçişten son teslime kadar şekillendiriyorum.</p>
+        <p>Televizyon ve dijital platformlar için dizi ve sinema filmlerinin renk düzenlemesini yapıyorum. Son işlerim Netflix, Disney+, HBO Max ve Prime Video'da yayınlandı.</p>
+        <p>Post prodüksiyona 2014'te Film Standartları'nda asistan olarak başladım. Sonraki yıllarda pek çok dizi, sinema filmi ve reklam projesinde freelance renk asistanı olarak çalıştım. Bugün bir renk ekibinde colorist olarak uzun soluklu dizilerin ve filmlerin rengini ilk geçişten son teslime kadar yapıyorum.</p>
+        <p>DaVinci Resolve Studio'da her gün ACES ve Dolby Vision HDR iş akışlarıyla çalışıyorum. Uzun projelerde hızı ve tutarlılığı korumak için kendi Resolve araçlarımı yazıyorum.</p>
+        <p>Türkiye'de yaşıyorum. Yurt içi ve yurt dışından freelance projelere açığım; yerinde ya da uzaktan, Türkçe veya İngilizce çalışabilirim.</p>
+        <dl class="facts"><div><dt>Başlangıç</dt><dd>2014</dd></div><div><dt>İş akışı</dt><dd>ACES, Dolby Vision HDR</dd></div><div><dt>Yazılım</dt><dd>DaVinci Resolve Studio</dd></div><div><dt>Dil</dt><dd>Türkçe, İngilizce</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="wrap contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="kicker">İletişim</h2>
+      <p class="contact-big">Birlikte çalışalım.</p>
+      <p class="contact-sub">Proje, ücret ve müsaitlik için:</p>
+      <a class="mail" data-mail data-user="semihsakarya" data-domain="gmail.com" href="#contact">semihsakarya [at] gmail.com</a>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>&copy; <span id="year">2026</span> Semih Sakarya</span>
+    <a href="#top">&uarr;</a>
+  </footer>
 
   <dialog class="player" id="player" aria-labelledby="player-title">
     <div class="player-head">

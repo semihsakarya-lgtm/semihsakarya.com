@@ -14,68 +14,95 @@
   <meta property="og:description" content="Colorist for series and feature films. ACES and Dolby Vision HDR.">
   <meta property="og:url" content="https://semihsakarya.com/">
   <meta property="og:image" content="https://semihsakarya.com/assets/og.jpg">
-  <meta name="theme-color" content="#2a2a2a">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#131313">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
 
-  <div class="wrap">
-    <header class="top">
-      <nav aria-label="Sections">
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top">Semih Sakarya</a>
+      <nav class="sections" aria-label="Sections">
         <a href="#work">Work</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
       <nav class="lang" aria-label="Language">
-        <a href="./" aria-current="true" lang="en" hreflang="en" aria-label="English">EN</a>
+        <a href="" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a>
         <a href="tr/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <section class="hero">
-        <h1 class="name">Semih Sakarya</h1>
+  <main id="top">
+    <section class="hero">
+      <div class="reel" aria-hidden="true">
+        <div class="reel-row" id="reel-a"></div>
+        <div class="reel-row reverse" id="reel-b"></div>
+      </div>
+      <div class="wrap hero-inner">
+        <h1 class="name">Semih<br>Sakarya</h1>
         <p class="role">Colorist</p>
-        <p class="intro">Grading series and feature films for television and streaming since 2014. Available for freelance work worldwide.</p>
-      </section>
-
-      <section id="work" aria-labelledby="work-title">
-        <h2 class="section-title" id="work-title">Selected work</h2>
-        <ul class="grid" id="grid"></ul>
-      </section>
-
-      <section class="block" id="about" aria-labelledby="about-title">
-        <h2 id="about-title">About</h2>
-        <div>
-          <p>I grade TV series and feature films for television and streaming. My recent work has been released on Netflix, Disney+, HBO Max and Prime Video.</p>
-          <p>I started in post-production in 2014 as an assistant at Film Standartları, then spent several years as a freelance color assistant on series, features and commercials. Today I work as a colorist in a color team, grading long-running series and films from first pass to final delivery.</p>
-          <p>I work daily in ACES and Dolby Vision HDR pipelines in DaVinci Resolve Studio, and I write my own Resolve tools to keep long projects fast and consistent.</p>
-          <p>Based in Türkiye and available for freelance projects, on-site or remote, in English or Turkish.</p>
+        <p class="intro">Grading series and feature films for television and streaming since 2014.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#work">View work</a>
+          <a class="btn" href="#contact">Get in touch</a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="block" id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Contact</h2>
-        <div>
-          <p>For projects, rates and availability:</p>
-          <a class="mail" data-mail data-user="semihsakarya" data-domain="gmail.com" href="#contact">semihsakarya [at] gmail.com</a>
-          <!-- İstersen buraya link ekle: IMDb, Instagram, Vimeo, LinkedIn
-          <div class="links">
-            <a href="https://www.imdb.com/name/...">IMDb</a>
-            <a href="https://www.instagram.com/...">Instagram</a>
-          </div>
-          -->
+    <section class="platforms" aria-label="Work released on">
+      <div class="wrap platforms-inner">
+        <span class="platforms-label">Work released on</span>
+        <ul><li>Netflix</li><li>Disney+</li><li>HBO Max</li><li>Prime Video</li><li>BluTV</li><li>tabii</li></ul>
+      </div>
+    </section>
+
+    <section class="wrap work" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Selected work <span class="count" id="count"></span></h2>
+        <div class="filters" role="group" aria-label="Filter work">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="series" aria-pressed="false">Series</button>
+          <button type="button" data-filter="film" aria-pressed="false">Films</button>
         </div>
-      </section>
-    </main>
+      </div>
+      <ul class="grid" id="grid"></ul>
+    </section>
 
-    <footer>&copy; <span id="year">2026</span> Semih Sakarya</footer>
-  </div>
+    <section class="wrap about" id="about" aria-labelledby="about-title">
+      <div class="about-media">
+        <img class="portrait" src="assets/semih.jpg" width="640" height="800" alt="Semih Sakarya" loading="lazy" decoding="async">
+      </div>
+      <div class="about-body">
+        <h2 id="about-title" class="kicker">About</h2>
+        <p class="lead">I shape the final image of series and films, from the first pass to the last deliverable.</p>
+        <p>I grade TV series and feature films for television and streaming. My recent work has been released on Netflix, Disney+, HBO Max and Prime Video.</p>
+        <p>I started in post-production in 2014 as an assistant at Film Standartları, then spent several years as a freelance color assistant on series, features and commercials. Today I work as a colorist in a color team, grading long-running series and films from first pass to final delivery.</p>
+        <p>I work daily in ACES and Dolby Vision HDR pipelines in DaVinci Resolve Studio, and I write my own Resolve tools to keep long projects fast and consistent.</p>
+        <p>Based in Türkiye and available for freelance projects, on-site or remote, in English or Turkish.</p>
+        <dl class="facts"><div><dt>Since</dt><dd>2014</dd></div><div><dt>Pipelines</dt><dd>ACES, Dolby Vision HDR</dd></div><div><dt>Software</dt><dd>DaVinci Resolve Studio</dd></div><div><dt>Languages</dt><dd>English, Turkish</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="wrap contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="kicker">Contact</h2>
+      <p class="contact-big">Let's work together.</p>
+      <p class="contact-sub">For projects, rates and availability:</p>
+      <a class="mail" data-mail data-user="semihsakarya" data-domain="gmail.com" href="#contact">semihsakarya [at] gmail.com</a>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>&copy; <span id="year">2026</span> Semih Sakarya</span>
+    <a href="#top">&uarr;</a>
+  </footer>
 
   <dialog class="player" id="player" aria-labelledby="player-title">
     <div class="player-head">
