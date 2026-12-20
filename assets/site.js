@@ -1,13 +1,14 @@
 (function () {
   var lang = document.documentElement.lang === "tr" ? "tr" : "en";
   var root = document.documentElement.dataset.root || "";
+  var ver = document.documentElement.dataset.v ? "?v=" + document.documentElement.dataset.v : "";
   var T = {
     en: { play: "Play trailer: ", ext: "Watch trailer on YouTube (opens a new tab): ", open: "Open on YouTube", trailer: "Trailer: ", dir: "Directed by ", close: "Close", isNew: "New", ongoing: "Ongoing", present: "present" },
     tr: { play: "Fragmanı oynat: ", ext: "Fragmanı YouTube'da izle (yeni sekme): ", open: "YouTube'da aç", trailer: "Fragman: ", dir: "Yönetmen: ", close: "Kapat", isNew: "Yeni", ongoing: "Devam ediyor", present: "günümüz" }
   }[lang];
   function posterUrl(w) {
     var p = (lang === "en" && w.poster_en) || w.poster;
-    return /^https?:/.test(p) ? p : root + p;
+    return /^https?:/.test(p) ? p : root + p + ver;
   }
 
   // ---- Trailer URL -> embed URL (YouTube / Vimeo) ----
@@ -110,7 +111,7 @@
     var seq = list.concat(list); // translateX(-50%) loops exactly one copy
     seq.forEach(function (w) {
       var im = new Image();
-      im.src = /^https?:/.test(w.poster) ? w.poster : root + w.poster; // reel: always Turkish posters
+      im.src = /^https?:/.test(w.poster) ? w.poster : root + w.poster + ver; // reel: always Turkish posters
       im.alt = "";
       im.decoding = "async";
       row.appendChild(im);
