@@ -111,7 +111,7 @@
     var seq = list.concat(list); // translateX(-50%) loops exactly one copy
     seq.forEach(function (w) {
       var im = new Image();
-      im.src = /^https?:/.test(w.poster) ? w.poster : root + w.poster + ver; // reel: always Turkish posters
+      im.src = /^https?:/.test(w.poster) ? w.poster : root + w.poster.replace(/^posters\//, "posters/thumb/") + ver; // reel: always Turkish posters
       im.alt = "";
       im.decoding = "async";
       row.appendChild(im);
