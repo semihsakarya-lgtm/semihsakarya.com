@@ -10,8 +10,8 @@ SITE = os.path.dirname(HERE)
 DOMAIN = "semihsakarya.com"
 
 # Contact. Leave PHONE / INSTAGRAM empty to hide them.
-MAIL_USER, MAIL_DOMAIN = "semihsakarya", "gmail.com"
-PHONE = ""        # e.g. "+90 5xx xxx xx xx"
+MAIL_USER, MAIL_DOMAIN = "semih", "semihsakarya.com"
+PHONE = "+90 507 334 15 71"
 INSTAGRAM = "semirvin"    # username only, without @
 
 STRINGS = {
