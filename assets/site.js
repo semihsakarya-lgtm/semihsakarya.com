@@ -116,9 +116,18 @@
       row.appendChild(im);
     });
   }
-  var half = Math.ceil(withPoster.length / 2);
-  fillRow("reel-a", withPoster.slice(0, half).concat(withPoster.slice(0, 2)));
-  fillRow("reel-b", withPoster.slice(half).concat(withPoster.slice(half, half + 2)));
+  // Two disjoint rows (alternating works), so no poster appears twice on screen side by side.
+  // A row is only ever repeated as a whole list, keeping any repeat a full row-length apart.
+  var rowA = withPoster.filter(function (w, i) { return i % 2 === 0; });
+  var rowB = withPoster.filter(function (w, i) { return i % 2 === 1; });
+  function widen(list) {
+    var itemW = Math.min(320, Math.max(200, window.innerHeight * 0.3)) * 2 / 3 + 18;
+    var out = list.slice();
+    while (out.length * itemW < window.innerWidth * 1.15 && list.length) out = out.concat(list);
+    return out;
+  }
+  fillRow("reel-a", widen(rowA));
+  fillRow("reel-b", widen(rowB));
 
   // ---- Player dialog ----
   var dlg = document.getElementById("player");
